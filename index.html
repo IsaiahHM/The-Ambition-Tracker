@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Ambition Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Retractable Sidebar for Creating / Editing Goals -->
+    <aside id="goal-sidebar" class="sidebar" aria-label="Goal Creator">
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <div class="brand-mark">
+            <span class="brand-dot"></span>
+            <h2 id="form-heading" class="sidebar-title">Create a Goal</h2>
+          </div>
+          <button id="sidebar-close-btn" class="icon-btn" type="button" title="Retract Sidebar" aria-label="Retract Sidebar">
+            ✕
+          </button>
+        </div>
+
+        <form id="goal-form" class="goal-form">
+          <div class="form-group">
+            <label class="form-label" for="goal-title">What is your goal?</label>
+            <input id="goal-title" class="form-input" type="text" placeholder="e.g. Run 100 km, Save $200, Graduate Uni" required />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Goal Type</span>
+            <div class="segmented-control">
+              <button type="button" class="seg-btn active" data-kind-btn="numeric">Numeric Target</button>
+              <button type="button" class="seg-btn" data-kind-btn="once-off">Once-Off Goal</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Theme</span>
+            <div id="theme-dropdown" class="theme-dropdown">
+              <button id="theme-dropdown-trigger" class="theme-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"></button>
+              <div id="theme-dropdown-menu" class="theme-dropdown-menu hidden" role="listbox"></div>
+            </div>
+          </div>
+
+          <!-- Numeric Fields -->
+          <div id="numeric-fields" class="form-group">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="goal-target">Target</label>
+                <input id="goal-target" class="form-input" type="number" step="any" min="0.01" value="100" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="goal-unit">Unit</label>
+                <input id="goal-unit" class="form-input" type="text" placeholder="km, $, hrs, pages" value="km" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="goal-timeframe">Time Frame</label>
+              <select id="goal-timeframe" class="form-select">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly (30 days)</option>
+                <option value="yearly">Yearly (365 days)</option>
+                <option value="multi-year">Multi-Year (2–5 Years)</option>
+              </select>
+            </div>
+
+            <div id="multi-year-wrap" class="form-group" style="display:none;">
+              <label class="form-label" for="goal-years">Duration: <span id="goal-years-label">3 Years</span></label>
+              <input id="goal-years" type="range" min="2" max="5" step="1" value="3" />
+            </div>
+
+            <div id="breakdown-wrap" class="form-group">
+              <label class="form-label" for="goal-breakdown">Break Down Into Smaller Goals</label>
+              <select id="goal-breakdown" class="form-select"></select>
+              <div id="breakdown-preview" class="breakdown-preview" style="display:none;"></div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Custom Quick Increments</span>
+              <div id="increments-chips" class="increments-chips"></div>
+              <div class="inline-add-row">
+                <input id="new-increment-input" class="form-input" type="number" step="any" min="0.01" placeholder="Add increment (e.g. 25)" />
+                <button id="add-increment-btn" class="btn-secondary" type="button">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Once-Off Fields -->
+          <div id="onceoff-fields" class="form-group" style="display:none;">
+            <div class="form-group">
+              <label class="form-label" for="goal-onceoff-date">Target Date (Optional)</label>
+              <input id="goal-onceoff-date" class="form-input" type="date" />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Milestones / Steps (Optional)</span>
+              <div id="milestone-builder-list" class="milestone-builder-list"></div>
+              <div class="inline-add-row">
+                <input id="new-milestone-input" class="form-input" type="text" placeholder="Add a step (e.g. Final exam)" />
+                <button id="add-milestone-btn" class="btn-secondary" type="button">+ Step</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Daily Mobile Reminder -->
+          <div class="form-group reminder-group">
+            <label class="reminder-toggle-row" for="goal-reminder-enabled">
+              <input id="goal-reminder-enabled" type="checkbox" />
+              <span class="form-label" style="margin:0;">Daily Reminder (Mobile App)</span>
+            </label>
+            <div id="reminder-time-wrap" class="reminder-time-wrap" style="display:none;">
+              <input id="goal-reminder-time" class="form-input" type="time" value="09:00" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+            <button id="submit-goal-btn" class="btn-primary" type="submit">Create Goal</button>
+            <button id="cancel-edit-btn" class="btn-secondary" type="button" style="display:none;">Cancel Editing</button>
+          </div>
+        </form>
+
+        <div class="sidebar-footer">
+          <span class="form-label">Showcase & Backup</span>
+          <button id="load-showcase-btn" class="btn-secondary" type="button" style="width:100%;">Load All 30 Themes</button>
+          <div class="backup-actions">
+            <button id="export-json-btn" class="btn-secondary" type="button">Export JSON</button>
+            <button id="import-json-btn" class="btn-secondary" type="button">Import JSON</button>
+            <input id="import-json-file" type="file" accept=".json,application/json" style="display:none;" />
+          </div>
+          <div id="backup-status" class="backup-status"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Pure Black Dashboard -->
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle-btn" class="sidebar-toggle-pill" type="button">
+            <span id="sidebar-toggle-icon">◀</span>
+            <span id="sidebar-toggle-text">Hide Goal Builder</span>
+          </button>
+          <h1 class="dashboard-heading">The Ambition Tracker</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="stat-pills">
+            <span class="stat-pill"><strong id="stat-total">0</strong> Goals</span>
+            <span class="stat-pill"><strong id="stat-achieved">0</strong> Achieved</span>
+          </div>
+          <button id="sound-toggle-btn" class="icon-btn sound-toggle-btn" type="button" title="Toggle Mechanical Sound">Sound: On</button>
+          <button id="open-widget-btn" class="widget-launch-btn" type="button">
+            Phone Widget
+          </button>
+        </div>
+      </header>
+
+      <nav class="filter-bar" aria-label="Filter goals">
+        <button class="filter-tab active" data-filter="all">All Goals</button>
+        <button class="filter-tab" data-filter="active">In Progress</button>
+        <button class="filter-tab" data-filter="achieved">Achieved</button>
+        <button class="filter-tab" data-filter="expired">Timeframe Ended</button>
+      </nav>
+
+      <section id="goals-grid" class="goals-grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Phone Widget Studio Modal -->
+  <div id="widget-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="widget-modal-title">
+    <div class="widget-modal">
+      <div class="modal-header">
+        <h3 id="widget-modal-title" class="modal-title">Phone Widget Preview & Setup</h3>
+        <button id="close-widget-btn" class="icon-btn" type="button" aria-label="Close Widget Preview">✕</button>
+      </div>
+      <div id="widget-modal-mount" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Chronograph Log Modal -->
+  <div id="chronograph-modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="chrono-modal-title">
+    <div class="chronograph-modal">
+      <div class="modal-header">
+        <h3 id="chrono-modal-title" class="modal-title">Chronograph Log</h3>
+        <button id="close-chrono-btn" class="icon-btn" type="button" aria-label="Close Chronograph Log">✕</button>
+      </div>
+      <div id="chronograph-modal-mount" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=21"></script>
+</body>
+</html>

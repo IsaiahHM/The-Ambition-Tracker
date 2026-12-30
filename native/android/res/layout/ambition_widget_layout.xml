@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg_obsidian">
+
+    <!-- Header Row: Theme/Title + Prev/Next Goal Controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_theme_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RUNNING"
+                android:textColor="#C89B54"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Run 100 km"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/widget_prev_btn"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:text="‹"
+            android:textColor="#D6DEE6"
+            android:textSize="14sp"
+            android:padding="0dp"
+            android:background="#1A1F24" />
+
+        <TextView
+            android:id="@+id/widget_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1/5"
+            android:textColor="#89939D"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp" />
+
+        <Button
+            android:id="@+id/widget_next_btn"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:text="›"
+            android:textColor="#D6DEE6"
+            android:textSize="14sp"
+            android:padding="0dp"
+            android:background="#1A1F24" />
+    </LinearLayout>
+
+    <!-- Breakdown & Overall Progress Readout -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:id="@+id/widget_progress_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="2 / 3.3 km today"
+            android:textColor="#D6DEE6"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_overall_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="42% of month"
+            android:textColor="#DFB973"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="#161A1F"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/widget_progress_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="6dp"
+        android:max="100"
+        android:progress="42"
+        android:progressTint="#C89B54"
+        android:progressBackgroundTint="#1E242B" />
+
+    <!-- Boxy Filled +Increment / Complete Step Button -->
+    <Button
+        android:id="@+id/widget_action_btn"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:layout_marginTop="8dp"
+        android:text="+1 km"
+        android:textColor="#0B0D0F"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:background="#D6DEE6" />
+</LinearLayout>

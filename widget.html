@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Ambition Tracker — Phone Widget</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
+</head>
+<body class="standalone-widget-body">
+  <div class="standalone-widget-shell">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span style="font-weight:800;font-size:1.05rem;">The Ambition Tracker Widget</span>
+      </div>
+      <a href="index.html" class="btn-secondary" style="text-decoration:none;">Open Dashboard</a>
+    </div>
+    <div id="standalone-widget-mount" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </div>
+
+  <script type="module">
+    import { createWidgetController } from './js/widget-preview.js';
+
+    const mount = document.getElementById('standalone-widget-mount');
+    const widget = createWidgetController(mount, { standalone: true });
+    widget.render();
+
+    window.addEventListener('storage', () => {
+      widget.render();
+    });
+  </script>
+</body>
+</html>

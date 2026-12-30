@@ -1,0 +1,14 @@
+{
+  "appId": "com.ambitiontracker.app",
+  "appName": "The Ambition Tracker",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#C89B54"
+    }
+  }
+}
