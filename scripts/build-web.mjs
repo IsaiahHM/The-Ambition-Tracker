@@ -14,7 +14,7 @@ const filesToCopy = [
   'sw.js'
 ];
 
-const dirsToCopy = ['css', 'js'];
+const dirsToCopy = ['css', 'js', 'assets'];
 
 for (const file of filesToCopy) {
   const src = path.join(root, file);
